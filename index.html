@@ -1,1 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación Crédito Educativo FIDERH</title>
+  
+  <!-- Tipografía similar a Lausanne (Plus Jakarta Sans & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 
+  <style>
+    :root {
+      /* Paleta de colores extraída de la identidad FIDERH */
+      --fiderh-blue: #0c4aa7;
+      --fiderh-blue-dark: #083375;
+      --fiderh-blue-light: #e8f0fc;
+      --fiderh-accent: #f3b21b;       /* Tono cálido de tarjetas secundarias */
+      --fiderh-teal: #1b8a7a;         /* Tono complementario institucional */
+      --bg-light: #f5f7fa;
+      --text-main: #1d2430;
+      --text-muted: #525f75;
+      --white: #ffffff;
+      --radius-card: 20px;
+      --shadow-soft: 0 12px 32px rgba(12, 74, 167, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* --- Barra de Navegación Superior --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(12, 74, 167, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      z-index: 1000;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-logo-badge {
+      background: var(--fiderh-blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .nav-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav-counter {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--fiderh-blue);
+      background: var(--fiderh-blue-light);
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    /* --- Indicador Lateral de Diapositivas (Dots) --- */
+    .slide-dots {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(12, 74, 167, 0.25);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot:hover, .dot.active {
+      background: var(--fiderh-blue);
+      transform: scale(1.3);
+    }
+
+    /* --- Estructura General de Cada Diapositiva --- */
+    .slide {
+      min-height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      padding: 100px 8% 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid rgba(12, 74, 167, 0.06);
+    }
+
+    .slide-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Variaciones de fondo por diapositiva */
+    .slide--white { background-color: var(--white); }
+    .slide--light { background-color: var(--bg-light); }
+    .slide--blue {
+      background: linear-gradient(135deg, var(--fiderh-blue) 0%, var(--fiderh-blue-dark) 100%);
+      color: var(--white);
+    }
+
+    /* --- Encabezados de Diapositiva --- */
+    .slide-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--fiderh-blue);
+      background: var(--fiderh-blue-light);
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .slide--blue .slide-tag {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+    }
+
+    .slide-title {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-lead {
+      font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin-bottom: 40px;
+    }
+
+    .slide--blue .slide-lead {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* --- Grids y Tarjetas Estilo FIDERH --- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* Tarjetas inspiradas en home-call-to-action */
+    .fiderh-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(12, 74, 167, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+    }
+
+    .fiderh-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(12, 74, 167, 0.13);
+    }
+
+    .fiderh-card--blue {
+      background: var(--fiderh-blue);
+      color: var(--white);
+    }
+
+    .fiderh-card--accent {
+      background: var(--fiderh-accent);
+      color: #111111;
+    }
+
+    .fiderh-card--teal {
+      background: var(--fiderh-teal);
+      color: var(--white);
+    }
+
+    .card-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .card-text {
+      font-size: 0.98rem;
+      font-weight: 300;
+      opacity: 0.92;
+    }
+
+    /* --- Estilos Específicos Portada (Diapositiva 1) --- */
+    .hero-quote {
+      font-size: 1.35rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--fiderh-blue);
+      border-left: 4px solid var(--fiderh-accent);
+      padding-left: 20px;
+      margin: 24px 0;
+    }
+
+    .hero-box {
+      background: var(--fiderh-blue);
+      color: var(--white);
+      padding: 48px;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-box h2 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .hero-box p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      opacity: 0.92;
+    }
+
+    /* --- Métricas / KPIs --- */
+    .stat-value {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--fiderh-blue);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .slide--blue .stat-value {
+      color: var(--fiderh-accent);
+    }
+
+    /* --- Listas limpias --- */
+    .fiderh-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fiderh-list li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 1.05rem;
+    }
+
+    .fiderh-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--fiderh-blue);
+      font-weight: 700;
+    }
+
+    .slide--blue .fiderh-list li::before {
+      color: var(--fiderh-accent);
+    }
+
+    /* --- Botón estilo gral-button --- */
+    .btn-fiderh {
+      display: inline-block;
+      background: var(--fiderh-blue);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+      margin-top: 20px;
+    }
+
+    .btn-fiderh:hover {
+      background: var(--fiderh-blue-dark);
+    }
+
+    .slide--blue .btn-fiderh {
+      background: var(--fiderh-accent);
+      color: #111111;
+    }
+
+    /* --- Indicador de Scroll en Portada --- */
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 6px); }
+    }
+
+    /* --- Responsivo --- */
+    @media (max-width: 768px) {
+      .slide {
+        padding: 90px 6% 50px;
+        scroll-snap-align: none;
+      }
+      .slide-dots {
+        display: none;
+      }
+      .nav-subtitle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Fija -->
+  <header class="navbar">
+    <a href="#slide-1" class="nav-brand">
+      <span class="nav-logo-badge">FIDERH</span>
+      <span class="nav-subtitle">Fondo para el Desarrollo de Recursos Humanos | Banco de México</span>
+    </a>
+    <div class="nav-counter" id="slideCounter">01 / 10</div>
+  </header>
+
+  <!-- Navegación Lateral por Puntos -->
+  <nav class="slide-dots" aria-label="Navegación de diapositivas">
+    <a href="#slide-1" class="dot active" title="Diapositiva 1"></a>
+    <a href="#slide-2" class="dot" title="Diapositiva 2"></a>
+    <a href="#slide-3" class="dot" title="Diapositiva 3"></a>
+    <a href="#slide-4" class="dot" title="Diapositiva 4"></a>
+    <a href="#slide-5" class="dot" title="Diapositiva 5"></a>
+    <a href="#slide-6" class="dot" title="Diapositiva 6"></a>
+    <a href="#slide-7" class="dot" title="Diapositiva 7"></a>
+    <a href="#slide-8" class="dot" title="Diapositiva 8"></a>
+    <a href="#slide-9" class="dot" title="Diapositiva 9"></a>
+    <a href="#slide-10" class="dot" title="Diapositiva 10"></a>
+  </nav>
+
+  <!-- =========================================================
+       DIAPOSITIVA 1: PORTADA
+       ========================================================= -->
+  <section id="slide-1" class="slide slide--white" data-slide="01 / 10">
+    <div class="slide-container">
+      <div class="grid-2">
+        <div>
+          <span class="slide-tag">Presentación Institucional</span>
+          <h1 class="slide-title" style="color: var(--fiderh-blue);">Crédito Educativo FIDERH</h1>
+          <p class="hero-quote">“El crédito educativo para comenzar un gran futuro”</p>
+          <p class="slide-lead" style="margin-bottom: 0;">
+            Fideicomiso federal administrado por el <strong>Banco de México</strong>, dedicado a financiar estudios de posgrado en México y el extranjero.
+          </p>
+        </div>
+        <div class="hero-box">
+          <div class="card-number">BANCO DE MÉXICO · SECIHTI</div>
+          <h2>Impulsando el talento mexicano</h2>
+          <p>
+            Espacio reservado para subtítulo de la presentación, fecha, audiencia o datos clave de introducción que me compartas.
+          </p>
+          <a href="#slide-2" class="btn-fiderh">Comenzar presentación ↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">Desliza hacia abajo ↓</div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 2: ¿QUÉ ES FIDERH?
+       ========================================================= -->
+  <section id="slide-2" class="slide slide--light" data-slide="02 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">02 · Identidad y Respaldo</span>
+      <h2 class="slide-title">Título Diapositiva 2: ¿Qué es FIDERH?</h2>
+      <p class="slide-lead">
+        Descripción introductoria sobre la naturaleza del fideicomiso, su administración por Banco de México y pertenencia al Sistema Nacional de Centros Públicos.
+      </p>
+      <div class="grid-3">
+        <div class="fiderh-card">
+          <div class="card-number">01 · Respaldo</div>
+          <h3 class="card-title">Fideicomiso Federal</h3>
+          <p class="card-text">Administrado por el Banco de México con más de 50 años impulsando la formación de posgrado.</p>
+        </div>
+        <div class="fiderh-card fiderh-card--blue">
+          <div class="card-number">02 · Alcance</div>
+          <h3 class="card-title">México y el Extranjero</h3>
+          <p class="card-text">Financiamiento para especialidad, maestría o doctorado en modalidad presencial, virtual o mixta.</p>
+        </div>
+        <div class="fiderh-card fiderh-card--accent">
+          <div class="card-number">03 · Flexibilidad</div>
+          <h3 class="card-title">Estudios por Iniciar o Iniciados</h3>
+          <p class="card-text">Posibilidad de solicitar el apoyo antes de comenzar o durante el curso del programa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 3: COBERTURA Y ÁREAS DE ESTUDIO
+       ========================================================= -->
+  <section id="slide-3" class="slide slide--white" data-slide="03 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">03 · Oferta Académica</span>
+      <h2 class="slide-title">Título Diapositiva 3: ¿Qué posgrados financiamos?</h2>
+      <p class="slide-lead">
+        Texto de apoyo sobre los niveles académicos, áreas del conocimiento y modalidades cubiertas.
+      </p>
+      <div class="grid-2">
+        <div class="fiderh-card">
+          <h3 class="card-title" style="color: var(--fiderh-blue);">Niveles y Modalidades</h3>
+          <ul class="fiderh-list">
+            <li>Punto clave 1 (Ej. Especialidad, Maestría y Doctorado)</li>
+            <li>Punto clave 2 (Ej. Universidades públicas o privadas)</li>
+            <li>Punto clave 3 (Ej. Modalidad presencial, en línea o mixta)</li>
+            <li>Punto clave 4 (Ej. Cobertura en colegiatura, manutención o seguro médico)</li>
+          </ul>
+        </div>
+        <div class="fiderh-card" style="background: var(--fiderh-blue-light); border: none;">
+          <div class="card-number" style="color: var(--fiderh-blue);">DATO DESTACADO</div>
+          <div class="stat-value">+120</div>
+          <h3 class="card-title">Convenios Internacionales y Nacionales</h3>
+          <p class="card-text">Espacio para detallar alianzas con universidades, embajadas y certificaciones de idiomas (IELTS, TOEFL, Pearson, Duolingo).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 4: LAS 4 ETAPAS DEL FINANCIAMIENTO
+       ========================================================= -->
+  <section id="slide-4" class="slide slide--light" data-slide="04 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">04 · Ciclo del Crédito</span>
+      <h2 class="slide-title">Título Diapositiva 4: Las 4 Etapas del Financiamiento</h2>
+      <p class="slide-lead">
+        Estructura fiel a la sección de Financiamiento del portal oficial de FIDERH.
+      </p>
+      <div class="grid-4">
+        <div class="fiderh-card">
+          <div class="card-number" style="color: var(--fiderh-blue);">ETAPA 1</div>
+          <h3 class="card-title">Solicitud</h3>
+          <p class="card-text">Registro en plataforma, vinculación a convocatoria vigente y evaluación del expediente.</p>
+        </div>
+        <div class="fiderh-card">
+          <div class="card-number" style="color: var(--fiderh-blue);">ETAPA 2</div>
+          <h3 class="card-title">Estudios</h3>
+          <p class="card-text">Ministraciones trimestrales/semestrales sin pago ni generación de intereses durante el programa.</p>
+        </div>
+        <div class="fiderh-card">
+          <div class="card-number" style="color: var(--fiderh-blue);">ETAPA 3</div>
+          <h3 class="card-title">Período de Gracia</h3>
+          <p class="card-text">12 meses posteriores al término del financiamiento sin realizar pagos antes de iniciar amortización.</p>
+        </div>
+        <div class="fiderh-card fiderh-card--blue">
+          <div class="card-number">ETAPA 4</div>
+          <h3 class="card-title">Pagos</h3>
+          <p class="card-text">40 pagos trimestrales (10 años) en pesos mexicanos con tasa preferencial vinculada al CPP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 5: MONTOS Y CONCEPTOS FINANCIABLES
+       ========================================================= -->
+  <section id="slide-5" class="slide slide--blue" data-slide="05 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">05 · Condiciones Financieras</span>
+      <h2 class="slide-title">Título Diapositiva 5: Montos y Conceptos de Apoyo</h2>
+      <p class="slide-lead">
+        Espacio diseñado para destacar cifras clave, topes de financiamiento y rubros autorizados.
+      </p>
+      <div class="grid-3">
+        <div class="fiderh-card" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">
+          <div class="card-number">INDICADOR 1</div>
+          <div class="stat-value">$000,000</div>
+          <h3 class="card-title">Monto Máximo</h3>
+          <p class="card-text">Detalle sobre los topes anuales o totales en México y en el extranjero.</p>
+        </div>
+        <div class="fiderh-card" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">
+          <div class="card-number">INDICADOR 2</div>
+          <div class="stat-value">0.75 CPP</div>
+          <h3 class="card-title">Tasa de Interés Preferencial</h3>
+          <p class="card-text">Referenciada al Costo Porcentual Promedio publicado mensualmente por Banxico.</p>
+        </div>
+        <div class="fiderh-card" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.2);">
+          <div class="card-number">INDICADOR 3</div>
+          <div class="stat-value">10 Años</div>
+          <h3 class="card-title">Plazo de Pago</h3>
+          <p class="card-text">40 exhibiciones trimestrales más 1 año completo de período de gracia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 6: REQUISITOS PRINCIPALES
+       ========================================================= -->
+  <section id="slide-6" class="slide slide--white" data-slide="06 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">06 · Elegibilidad</span>
+      <h2 class="slide-title">Título Diapositiva 6: Requisitos para Solicitar el Crédito</h2>
+      <p class="slide-lead">
+        Lista estructurada para presentar los requisitos académicos, administrativos y de garantía.
+      </p>
+      <div class="grid-2">
+        <div class="fiderh-card">
+          <h3 class="card-title" style="color: var(--fiderh-blue);">Del Solicitante</h3>
+          <ul class="fiderh-list">
+            <li>Requisito 1 (Ej. Nacionalidad mexicana)</li>
+            <li>Requisito 2 (Ej. Promedio mínimo de 7.8 o equivalente)</li>
+            <li>Requisito 3 (Ej. Carta de aceptación oficial de la universidad)</li>
+            <li>Requisito 4 (Ej. Certificación de idioma cuando aplique)</li>
+          </ul>
+        </div>
+        <div class="fiderh-card">
+          <h3 class="card-title" style="color: var(--fiderh-blue);">Del Aval / Obligado Solidario</h3>
+          <ul class="fiderh-list">
+            <li>Requisito Aval 1 (Ej. Nacionalidad mexicana y residencia en el país)</li>
+            <li>Requisito Aval 2 (Ej. Comprobación de ingresos o bien inmueble libre de gravamen)</li>
+            <li>Requisito Aval 3 (Ej. Buen historial crediticio)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 7: BENEFICIOS POR PAGO OPORTUNO
+       ========================================================= -->
+  <section id="slide-7" class="slide slide--light" data-slide="07 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">07 · Incentivos y Beneficios</span>
+      <h2 class="slide-title">Título Diapositiva 7: Reducción y Cancelación de Intereses</h2>
+      <p class="slide-lead">
+        Beneficios exclusivos durante la etapa de pagos por cumplimiento puntual o actividad académica/pública.
+      </p>
+      <div class="grid-3">
+        <div class="fiderh-card">
+          <div class="card-number" style="color: var(--fiderh-blue);">BENEFICIO 1</div>
+          <h3 class="card-title">Reducción de Tasa</h3>
+          <p class="card-text">Disminución al <strong>0.25 del CPP</strong> por pago puntual y obtención del grado académico.</p>
+        </div>
+        <div class="fiderh-card fiderh-card--teal">
+          <div class="card-number">BENEFICIO 2</div>
+          <h3 class="card-title">Cancelación de Intereses (0%)</h3>
+          <p class="card-text">Para acreditados en docencia o investigación de tiempo completo o sector público fuera de CDMX, GDL y MTY.</p>
+        </div>
+        <div class="fiderh-card">
+          <div class="card-number" style="color: var(--fiderh-blue);">BENEFICIO 3</div>
+          <h3 class="card-title">Abonos a Capital Sin Penalización</h3>
+          <p class="card-text">Cualquier pago anticipado o adicional reduce directamente el saldo insoluto sin comisiones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 8: ALIANZAS Y CONVENIOS ESTRATÉGICOS
+       ========================================================= -->
+  <section id="slide-8" class="slide slide--white" data-slide="08 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">08 · Ecosistema FIDERH</span>
+      <h2 class="slide-title">Título Diapositiva 8: Convenios y Alianzas</h2>
+      <p class="slide-lead">
+        Beneficios complementarios con universidades internacionales, organismos y exámenes de certificación.
+      </p>
+      <div class="grid-2">
+        <div class="fiderh-card fiderh-card--accent">
+          <div class="card-number">UNIVERSIDADES Y EMBAJADAS</div>
+          <h3 class="card-title">Descuentos en Colegiatura</h3>
+          <p class="card-text">Espacio para detallar convenios de colaboración que otorgan porcentajes de beca adicional a acreditados FIDERH.</p>
+        </div>
+        <div class="fiderh-card">
+          <div class="card-number" style="color: var(--fiderh-blue);">CERTIFICACIONES DE IDIOMA</div>
+          <h3 class="card-title">Tarifas Preferenciales</h3>
+          <ul class="fiderh-list">
+            <li><strong>British Council IELTS:</strong> Hasta 20% de descuento.</li>
+            <li><strong>ETS TOEFL iBT:</strong> 20% de descuento en certificación.</li>
+            <li><strong>Pearson PTE Academic:</strong> 20% de descuento con código FIDERH.</li>
+            <li><strong>Duolingo English Test:</strong> Beneficios promocionales vigentes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 9: RESULTADOS / IMPACTO (ESPACIO PARA GRÁFICA O KPI)
+       ========================================================= -->
+  <section id="slide-9" class="slide slide--light" data-slide="09 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">09 · Impacto y Estadísticas</span>
+      <h2 class="slide-title">Título Diapositiva 9: Resultados e Impacto del Programa</h2>
+      <p class="slide-lead">
+        Sección preparada para integrar datos históricos, distribución por país/área o una gráfica interactiva.
+      </p>
+      <div class="grid-3">
+        <div class="fiderh-card">
+          <div class="stat-value">Dato 1</div>
+          <h3 class="card-title">Estudiantes Financiados</h3>
+          <p class="card-text">Descripción breve de la métrica o serie histórica que desees destacar.</p>
+        </div>
+        <div class="fiderh-card">
+          <div class="stat-value">Dato 2</div>
+          <h3 class="card-title">Destinos Principales</h3>
+          <p class="card-text">Distribución entre posgrados nacionales y en el extranjero.</p>
+        </div>
+        <div class="fiderh-card">
+          <div class="stat-value">Dato 3</div>
+          <h3 class="card-title">Índice de Recuperación</h3>
+          <p class="card-text">Sostenibilidad financiera del fondo revolvente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIAPOSITIVA 10: CIERRE Y CONTACTO
+       ========================================================= -->
+  <section id="slide-10" class="slide slide--blue" data-slide="10 / 10">
+    <div class="slide-container">
+      <span class="slide-tag">10 · Próximos Pasos</span>
+      <h2 class="slide-title">Convocatorias y Contacto</h2>
+      <p class="slide-lead">
+        “El crédito educativo para comenzar un gran futuro”
+      </p>
+      <div class="grid-2">
+        <div class="fiderh-card" style="background: rgba(255,255,255,0.12); color: white; border-color: rgba(255,255,255,0.2);">
+          <h3 class="card-title">Canales Oficiales</h3>
+          <ul class="fiderh-list">
+            <li>Sitio web: <strong>www.fiderh.org.mx</strong></li>
+            <li>Correo electrónico: <strong>fiderh@banxico.org.mx</strong></li>
+            <li>Ubicación: <strong>Gante 21, Primer Piso, Col. Centro, CDMX</strong></li>
+          </ul>
+          <a href="#slide-1" class="btn-fiderh">Volver al inicio ↑</a>
+        </div>
+        <div class="fiderh-card" style="background: var(--white); color: var(--text-main);">
+          <div class="card-number" style="color: var(--fiderh-blue);">SESIÓN DE PREGUNTAS</div>
+          <h3 class="card-title" style="color: var(--fiderh-blue);">¿Dudas o comentarios?</h3>
+          <p class="card-text">
+            Espacio reservado para cierre, código QR a la convocatoria abierta o datos del expositor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script ligero para actualizar contador de diapositiva y navegación con teclado -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const counter = document.getElementById('slideCounter');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const slideLabel = entry.target.getAttribute('data-slide');
+          counter.textContent = slideLabel;
+          
+          const id = entry.target.getAttribute('id');
+          dots.forEach(dot => {
+            dot.classList.toggle('active', dot.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.55 });
+
+    slides.forEach(slide => observer.observe(slide));
+
+    // Navegación con flechas arriba/abajo
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const currentIndex = Array.from(slides).findIndex(s => {
+          const rect = s.getBoundingClientRect();
+          return rect.top >= -100 && rect.top <= window.innerHeight / 2;
+        });
+        if (e.key === 'ArrowDown' && currentIndex < slides.length - 1) {
+          slides[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
+        } else if (e.key === 'ArrowUp' && currentIndex > 0) {
+          slides[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
